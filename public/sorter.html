@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Playlist</title>
+    <link rel="stylesheet" href="frontend/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Voltar</a>
+        <h1>🎼 Organizador de Playlist</h1>
+        <p>Adicione as suas músicas e respetivas tonalidades para encontrar a ordem de mixagem mais eficiente e harmônica.</p>
+        <form id="sorter-form">
+            <div id="song-list">
+                </div>
+            <div class="sorter-actions">
+                <button type="button" id="add-song-btn" class="btn btn-secondary">Adicionar Música</button>
+                <button type="submit" class="btn">Organizar Playlist</button>
+            </div>
+        </form>
+
+        <div id="sorted-result-container" class="hidden">
+            <h2>Playlist Otimizada:</h2>
+            <div id="sorted-result">
+                </div>
+        </div>
+    </div>
+    <script src="frontend/sorter.js"></script>
+</body>
+</html>

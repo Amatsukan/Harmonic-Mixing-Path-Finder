@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Áudio</title>
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">‹ Voltar</a>
+        <h1>🔬 Analisador de Áudio</h1>
+        <p>Selecione um ou mais ficheiros de áudio (MP3, WAV, etc.) para extrair as suas características musicais.</p>
+
+        <div class="upload-section">
+            <input type="file" id="audio-file-input" class="form-group" accept="audio/*" multiple>
+            <button id="analyze-button" class="btn" disabled>Analisar Ficheiros</button>
+        </div>
+
+        <div id="status-message" class="status-message">Aguardando ficheiros...</div>
+
+        <div id="results-container">
+            </div>
+    </div>
+
+    <script src="/frontend/main.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* /frontend/style.css - REESCRITO */
+
+/* --- Variáveis Globais (Paleta e Layout) --- */
+:root {
+    --color-primary: #007aff;
+    --color-primary-hover: #0056b3;
+    --color-primary-light: #e6f2ff;
+    --color-text-primary: #212529;
+    --color-text-secondary: #6c757d;
+    --color-text-heading: #1d3557;
+    --color-text-on-primary: #ffffff;
+    --color-success: #28a745;
+    --color-error: #dc3545;
+    --color-bg-body: #f8f9fa;
+    --color-bg-container: #ffffff;
+    --color-border: #dee2e6;
+    --font-family-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --spacing-base: 8px;
+    --border-radius: 8px;
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.1);
+    --transition-fast: all 0.2s ease-in-out;
+}
+
+/* --- Reset e Estilos de Base --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-main);
+    background-color: var(--color-bg-body);
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: calc(var(--spacing-base) * 4);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* --- Container Principal --- */
+.container {
+    background-color: var(--color-bg-container);
+    padding: calc(var(--spacing-base) * 5);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    width: 100%;
+    max-width: 960px;
+    text-align: center;
+}
+
+h1, h2 {
+    color: var(--color-text-heading);
+    margin-top: 0;
+}
+
+h1 { margin-bottom: var(--spacing-base); }
+p { color: var(--color-text-secondary); margin-top: 0; margin-bottom: calc(var(--spacing-base) * 3); }
+
+/* --- Componentes Reutilizáveis --- */
+.btn {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: calc(var(--spacing-base) * 1.5) calc(var(--spacing-base) * 4);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+.btn:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+.btn:disabled { background-color: #ced4da; cursor: not-allowed; }
+.btn-secondary { background-color: var(--color-text-secondary); }
+.btn-secondary:hover:not(:disabled) { background-color: #5a6268; }
+
+.form-group {
+    margin-bottom: calc(var(--spacing-base) * 2);
+    text-align: left;
+}
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-base);
+    font-weight: 600;
+}
+.form-group input[type="text"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: calc(var(--spacing-base) * 1.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition-fast);
+}
+.form-group input:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: calc(var(--spacing-base) * 4);
+    align-self: flex-start;
+}
+.back-link:hover { text-decoration: underline; }
+
+/* --- Animação de Loader --- */
+.loader {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--color-primary);
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: var(--spacing-base);
+    animation: rotation 1s linear infinite;
+}
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Página Principal (index.html) --- */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: calc(var(--spacing-base) * 3);
+    margin-top: calc(var(--spacing-base) * 4);
+}
+.tool-card {
+    background-color: var(--color-bg-container);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: calc(var(--spacing-base) * 3);
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-fast);
+    text-align: left;
+}
+.tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--color-primary);
+}
+.tool-card h2 { margin-top: 0; margin-bottom: var(--spacing-base); font-size: 1.25rem; }
+.tool-card p { font-size: 0.9rem; margin-bottom: 0; }
+
+/* --- Página do Analisador (analisador.html) --- */
+.upload-section {
+    margin: calc(var(--spacing-base) * 4) 0;
+    padding: calc(var(--spacing-base) * 4);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-bg-body);
+}
+.status-message {
+    font-weight: 500;
+    min-height: 24px;
+    margin: calc(var(--spacing-base) * 3) 0;
+}
+#results-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: calc(var(--spacing-base) * 3);
+    text-align: left;
+}
+.result-card {
+    background: var(--color-bg-container);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: calc(var(--spacing-base) * 2);
+    transition: var(--transition-fast);
+}
+.result-card h3 {
+    font-size: 1.1rem;
+    color: var(--color-text-heading);
+    margin: 0 0 var(--spacing-base) 0;
+    word-break: break-all;
+}
+.result-card .card-status { font-style: italic; color: var(--color-text-secondary); }
+.result-card .card-status.error { color: var(--color-error); font-weight: bold; font-style: normal; }
+.result-details p { margin: var(--spacing-base) 0; font-size: 0.9rem; }
+.result-details p strong { color: var(--color-text-primary); }
+details { margin-top: calc(var(--spacing-base) * 2); }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+details pre {
+    background-color: #282c34;
+    color: #abb2bf;
+    padding: var(--spacing-base);
+    border-radius: var(--border-radius);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    margin-top: var(--spacing-base);
+}
+
+/* --- Página do Sorter (sorter.html) --- */
+.song-entry {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: calc(var(--spacing-base) * 2);
+    align-items: flex-end;
+    padding: calc(var(--spacing-base) * 2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    margin-bottom: calc(var(--spacing-base) * 2);
+}
+.sorter-actions {
+    margin-top: calc(var(--spacing-base) * 3);
+    display: flex;
+    gap: calc(var(--spacing-base) * 2);
+    justify-content: center;
+}
+#sorted-result-container { margin-top: calc(var(--spacing-base) * 4); }
+#sorted-result ol {
+    list-style-type: none;
+    padding: 0;
+    text-align: left;
+    max-width: 500px;
+    margin: 0 auto;
+}
+#sorted-result li {
+    background-color: var(--color-primary-light);
+    padding: calc(var(--spacing-base) * 1.5);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-base);
+    font-weight: 500;
+}
+#sorted-result p { font-weight: bold; font-size: 1.2rem; }
+
+/* --- Página do Router (router.html) --- */
+#route-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--spacing-base) * 3);
+    text-align: left;
+}
+.form-group-full { grid-column: 1 / -1; }
+#result {
+    margin-top: calc(var(--spacing-base) * 3);
+    background-color: var(--color-bg-body);
+    padding: calc(var(--spacing-base) * 2);
+    border-radius: var(--border-radius);
+    white-space: pre-wrap;
+    text-align: left;
+    min-height: 100px;
+}
+.error-message { color: var(--color-error); font-weight: bold; }
+
+/* --- Classes Utilitárias --- */
+.hidden { display: none !important; }
+
+/* --- Media Queries para Responsividade --- */
+@media (max-width: 768px) {
+    body { padding: calc(var(--spacing-base) * 2); }
+    .container { padding: calc(var(--spacing-base) * 3); }
+    #route-form { grid-template-columns: 1fr; }
+    .song-entry { grid-template-columns: 1fr; }
+}

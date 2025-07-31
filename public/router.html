@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roteador de Mixagem Harmônica</title>
+  <link rel="stylesheet" href="frontend/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">← Voltar</a>
+    <h1>🎶 Roteador de Mixagem</h1>
+    <p>Encontre a rota mais curta entre duas tonalidades na Roda de Camelot.</p>
+
+    <form id="route-form">
+        <div class="form-group">
+            <label for="start">Tonalidade de Origem:</label>
+            <input type="text" id="start" value="11A" required />
+        </div>
+        <div class="form-group">
+            <label for="end">Tonalidade de Destino:</label>
+            <input type="text" id="end" value="4A" required />
+        </div>
+        <div class="form-group form-group-full">
+            <label for="avoid">Evitar (separado por vírgulas):</label>
+            <input type="text" id="avoid" value="12A" placeholder="Ex: 12A, 5B" />
+        </div>
+        <div class="form-group form-group-full">
+            <label for="waypoints">Pontos de Passagem (em ordem, separados por vírgulas):</label>
+            <input type="text" id="waypoints" placeholder="Ex: 2B, 4A, 6B" />
+        </div>
+        <div class="form-group-full">
+            <button type="submit" class="btn">Calcular Rota</button>
+        </div>
+    </form>
+
+    <pre id="result">O seu resultado aparecerá aqui...</pre>
+  </div>
+  <script src="frontend/app.js"></script>
+</body>
+</html>
