@@ -1,7 +1,8 @@
 // /frontend/analisador-worker.js
 
 // CORREÇÃO: Usando os nomes corretos dos ficheiros da biblioteca essentia.js
-import { Essentia, EssentiaWASM } from './lib/essentia-wasm.es.js';
+import { Essentia } from './lib/essentia-core.es.js';
+import { EssentiaWASM } from './lib/essentia-wasm.es.js';
 
 let essentia;
 
